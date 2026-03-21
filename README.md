@@ -1,6 +1,6 @@
 # VintsRuler
 
-**A lightweight, deterministic text layout engine for Canvas and custom rendering engines.**
+A lightweight, deterministic text layout engine for Canvas and custom rendering engines.
 
 ![Version](https://img.shields.io/badge/version-0.2--beta-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -11,23 +11,23 @@
 
 ---
 
-## 📌 Overview
+## Overview
 
-VintsRuler is a **minimalist, renderer-agnostic** text layout engine designed for **fast, predictable character positioning**. It does **not** handle rendering—only computes coordinates—making it ideal for use with Canvas, WebGL, Skia/WASM, or custom engines.
+VintsRuler is a minimalist, renderer-agnostic text layout engine designed for fast, predictable character positioning. It does not handle rendering—only computes coordinates—making it ideal for use with Canvas, WebGL, Skia/WASM, or custom engines.
 
-### ✨ Key Features
+### Key Features
 
 | Feature | Description |
 |---------|-------------|
-| **Deterministic Layout** | Same input = same output, every time |
-| **Fast Lookup** | Instant character position queries |
-| **Incremental Reflow** | Only recalculates affected lines on edits |
-| **Camera Support** | Seamless scrolling without layout recalculation |
-| **Cross-Platform** | Works with Canvas, WebGL, Skia, and more |
+| Deterministic Layout | Same input = same output, every time |
+| Fast Lookup | Instant character position queries |
+| Incremental Reflow | Only recalculates affected lines on edits |
+| Camera Support | Seamless scrolling without layout recalculation |
+| Cross-Platform | Works with Canvas, WebGL, Skia, and more |
 
 ---
 
-## 🚀 Installation
+## Installation
 
 ### Manual (Recommended)
 
@@ -41,7 +41,7 @@ cp vints-ruler/src/vints.js /your-project/src/
 
 ---
 
-## ⚙️ Configuration
+## Configuration
 
 ```javascript
 const v = new VintsRuler({
@@ -56,9 +56,9 @@ const v = new VintsRuler({
 
 ---
 
-## 📚 API Reference
+## API Reference
 
-### **Core Methods**
+### Core Methods
 
 | Method | Description | Example |
 |--------|-------------|---------|
@@ -70,7 +70,7 @@ const v = new VintsRuler({
 | `setCamera(x, y)` | Set camera position | `v.setCamera(0, -100)` |
 | `moveCamera(dx, dy)` | Move camera relative to current position | `v.moveCamera(-10, 0)` |
 
-### **Position Queries**
+### Position Queries
 
 | Method | Description | Returns |
 |--------|-------------|---------|
@@ -80,7 +80,7 @@ const v = new VintsRuler({
 | `getIndexFromWorld(x, y)` | Get index from world position | `number` |
 | `getIndexFromScreen(x, y)` | Get index from screen position | `number` |
 
-### **Utility Methods**
+### Utility Methods
 
 | Method | Description |
 |--------|-------------|
@@ -89,7 +89,7 @@ const v = new VintsRuler({
 
 ---
 
-## 📐 Layout Model
+## Layout Model
 
 Each character is positioned using:
 
@@ -105,42 +105,42 @@ screenY = worldY + camera.y
 
 ---
 
-## 🎯 Use Cases
+## Use Cases
 
-- **Code Editors** (cursor positioning, syntax highlighting)
-- **Terminal Emulators** (fast text updates)
-- **Canvas/WebGL UI** (custom text rendering)
-- **Game UI** (dynamic text layouts)
-- **Syntax Highlighters** (token-driven engines)
-
----
-
-## ❌ What VintsRuler Does NOT Do
-
-- ❌ **Rendering** (you implement this)
-- ❌ **Styling** (colors, fonts, etc.)
-- ❌ **Variable-width fonts** (monospace only)
-- ❌ **Built-in selection/cursor** (implement on top)
+- Code Editors (cursor positioning, syntax highlighting)
+- Terminal Emulators (fast text updates)
+- Canvas/WebGL UI (custom text rendering)
+- Game UI (dynamic text layouts)
+- Syntax Highlighters (token-driven engines)
 
 ---
 
-## 📜 License
+## What VintsRuler Does NOT Do
 
-**MIT** – Free for personal and commercial use.
-
----
-
-## 🛠️ Status
-
-**Beta** – API is usable but may change in future versions.
+- Rendering (you implement this)
+- Styling (colors, fonts, etc.)
+- Variable-width fonts (monospace only)
+- Built-in selection/cursor (implement on top)
 
 ---
 
-## 📧 Feedback & Contributions
+## License
+
+MIT – Free for personal and commercial use.
+
+---
+
+## Status
+
+Beta – API is usable but may change in future versions.
+
+---
+
+## Feedback & Contributions
 
 Found a bug? Want a new feature? Open an [issue](https://github.com/protongramzk/vints-ruler/issues) or submit a PR!
 
 ---
 
-> **Pro Tip:** For best performance, use with incremental updates and avoid full reflows.
+> Pro Tip: For best performance, use with incremental updates and avoid full reflows.
 
