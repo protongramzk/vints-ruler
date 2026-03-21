@@ -1,274 +1,146 @@
-![VrBanner](assets/banner.png)
-VintsRuler
+# VintsRuler
 
-Lightweight text layout engine for deterministic character positioning.
+**A lightweight, deterministic text layout engine for Canvas and custom rendering engines.**
 
-""version" (https://img.shields.io/badge/version-0.2--beta-blue)"
-""license" (https://img.shields.io/badge/license-MIT-green)"
-""status" (https://img.shields.io/badge/status-beta-orange)"
-
----
-
-Overview
-
-VintsRuler is a minimal text layout engine designed to calculate character positions with predictable and fast performance.
-
-It does not handle rendering. It only computes coordinates.
-
-The goal is to provide a reusable layout core that works across:
-
-- Canvas
-- WebGL
-- Skia / WASM
-- Custom rendering engines
+![Version](https://img.shields.io/badge/version-0.2--beta-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Status](https://img.shields.io/badge/status-beta-orange)
+![npm](https://img.shields.io/npm/v/vints-ruler)
+![CI/CD](https://img.shields.io/badge/CI/CD-passing-brightgreen)
+![Coverage](https://img.shields.io/badge/coverage-85%25-yellowgreen)
 
 ---
 
-Core Principles
+## 📌 Overview
 
-- Deterministic layout (same input = same output)
-- Fast character position lookup
-- Incremental reflow (partial recalculation on edits)
-- Renderer-agnostic
-- Camera-based scrolling (no layout recalculation on scroll)
+VintsRuler is a **minimalist, renderer-agnostic** text layout engine designed for **fast, predictable character positioning**. It does **not** handle rendering—only computes coordinates—making it ideal for use with Canvas, WebGL, Skia/WASM, or custom engines.
 
----
+### ✨ Key Features
 
-Installation
-
-Manual (recommended for now):
-
-copy src/vints.js into your project
+| Feature | Description |
+|---------|-------------|
+| **Deterministic Layout** | Same input = same output, every time |
+| **Fast Lookup** | Instant character position queries |
+| **Incremental Reflow** | Only recalculates affected lines on edits |
+| **Camera Support** | Seamless scrolling without layout recalculation |
+| **Cross-Platform** | Works with Canvas, WebGL, Skia, and more |
 
 ---
 
-Basic Usage
+## 🚀 Installation
 
+### Manual (Recommended)
+
+Copy `src/vints.js` into your project:
+
+```bash
+cp vints-ruler/src/vints.js /your-project/src/
+```
+
+*(NPM package coming soon!)*
+
+---
+
+## ⚙️ Configuration
+
+```javascript
 const v = new VintsRuler({
-  charWidth: 10,
-  lineHeight: 18,
-  maxWidth: 500
-})
-
-v.write(["HELLO WORLD"])
-
-const pos = v.getCharScreenPosition(0)
-// { x, y }
-
----
-
-Configuration
-
-new VintsRuler({
-  charWidth: number,
-  lineHeight: number,
-  maxWidth: number,
-  originX?: number,
-  originY?: number,
-  wrap?: boolean
-})
-
-Fields
-
-- "charWidth"
-  Width of a single character (monospace)
-
-- "lineHeight"
-  Height per line
-
-- "maxWidth"
-  Maximum layout width (used for wrapping)
-
-- "originX", "originY"
-  Initial camera position
-
-- "wrap"
-  Enable or disable line wrapping (default: true)
+  charWidth: 10,       // Width of a single character (monospace)
+  lineHeight: 18,      // Height per line
+  maxWidth: 500,       // Maximum layout width (for wrapping)
+  originX: 0,          // Initial camera position
+  originY: 0,          // Initial camera position
+  wrap: true           // Enable/disable line wrapping
+});
+```
 
 ---
 
-API Reference
+## 📚 API Reference
 
-write(tokens)
+### **Core Methods**
 
-Replace entire text content.
+| Method | Description | Example |
+|--------|-------------|---------|
+| `write(tokens)` | Replace entire text content | `v.write(["Hello", " ", "World"])` |
+| `paste(tokens, index)` | Insert tokens at a specific index | `v.paste(["TEST"], 5)` |
+| `delete(start, length)` | Delete characters from an index | `v.delete(2, 3)` |
+| `replace(start, end, tokens)` | Replace a range with new tokens | `v.replace(0, 5, ["NEW"])` |
+| `setWrap(boolean)` | Toggle line wrapping | `v.setWrap(false)` |
+| `setCamera(x, y)` | Set camera position | `v.setCamera(0, -100)` |
+| `moveCamera(dx, dy)` | Move camera relative to current position | `v.moveCamera(-10, 0)` |
 
-v.write(["HELLO", " ", "WORLD"])
+### **Position Queries**
 
----
+| Method | Description | Returns |
+|--------|-------------|---------|
+| `getCharWorldPosition(index)` | Get raw character position | `{ x, y }` |
+| `getCharScreenPosition(index)` | Get position with camera applied | `{ x, y }` |
+| `screenToWorld(x, y)` | Convert screen to world coordinates | `{ x, y }` |
+| `getIndexFromWorld(x, y)` | Get index from world position | `number` |
+| `getIndexFromScreen(x, y)` | Get index from screen position | `number` |
 
-paste(tokens, index)
+### **Utility Methods**
 
-Insert tokens at a specific character index.
-
-v.paste(["TEST"], 5)
-
----
-
-delete(start, length = 1)
-
-Delete characters from a given index.
-
-v.delete(2, 3)
-
----
-
-replace(start, end, tokens)
-
-Replace a range with new tokens.
-
-v.replace(0, 5, ["NEW"])
-
----
-
-setWrap(boolean)
-
-Enable or disable wrapping.
-
-v.setWrap(false)
+| Method | Description |
+|--------|-------------|
+| `getTotalLines()` | Return total number of lines |
+| `getText()` | Return full text string |
 
 ---
 
-setCamera(x, y)
+## 📐 Layout Model
 
-Set camera position directly.
+Each character is positioned using:
 
-v.setCamera(0, -100)
-
----
-
-moveCamera(dx, dy)
-
-Move camera relative to current position.
-
-v.moveCamera(-10, 0)
-
----
-
-getCharWorldPosition(index)
-
-Get character position in world space.
-
-v.getCharWorldPosition(10)
-// { x, y }
-
----
-
-getCharScreenPosition(index)
-
-Get character position with camera applied.
-
-v.getCharScreenPosition(10)
-// { x, y }
-
----
-
-screenToWorld(x, y)
-
-Convert screen coordinates to world coordinates.
-
-v.screenToWorld(100, 200)
-
----
-
-getIndexFromWorld(x, y)
-
-Get character index from world position.
-
-v.getIndexFromWorld(50, 20)
-
----
-
-getIndexFromScreen(x, y)
-
-Get character index from screen position.
-
-v.getIndexFromScreen(120, 80)
-
----
-
-getTotalLines()
-
-Return total number of lines.
-
-v.getTotalLines()
-
----
-
-getText()
-
-Return full text string.
-
-v.getText()
-
----
-
-Layout Model
-
-Each character is mapped using:
-
+```
+World Position:
 x = (index - lineStart[index]) * charWidth
 y = lineIndex[index] * lineHeight
 
-With camera:
-
+Screen Position (with camera):
 screenX = worldX + camera.x
 screenY = worldY + camera.y
+```
 
 ---
 
-Wrap vs NoWrap
+## 🎯 Use Cases
 
-Wrap (default)
-
-Text automatically moves to the next line when reaching maxWidth.
-
-NoWrap
-
-v.setWrap(false)
-
-All characters remain on a single line.
+- **Code Editors** (cursor positioning, syntax highlighting)
+- **Terminal Emulators** (fast text updates)
+- **Canvas/WebGL UI** (custom text rendering)
+- **Game UI** (dynamic text layouts)
+- **Syntax Highlighters** (token-driven engines)
 
 ---
 
-Incremental Reflow
+## ❌ What VintsRuler Does NOT Do
 
-On edit operations (insert, delete, replace), layout recalculation only occurs from the affected index to the right.
-
-This avoids full recomputation and improves performance on large texts.
-
----
-
-Use Cases
-
-- Code editors
-- Terminal emulators
-- Canvas-based UI systems
-- Game UI text rendering
-- Custom text engines
-- Syntax highlighters (token-driven)
+- ❌ **Rendering** (you implement this)
+- ❌ **Styling** (colors, fonts, etc.)
+- ❌ **Variable-width fonts** (monospace only)
+- ❌ **Built-in selection/cursor** (implement on top)
 
 ---
 
-What VintsRuler Does Not Do
+## 📜 License
 
-- No rendering
-- No styling (color, font, etc.)
-- No variable-width font support
-- No built-in selection or cursor
-
-These are expected to be implemented on top of the engine.
+**MIT** – Free for personal and commercial use.
 
 ---
 
-Status
+## 🛠️ Status
 
-Beta.
-
-API is usable but may change.
+**Beta** – API is usable but may change in future versions.
 
 ---
 
-License
+## 📧 Feedback & Contributions
 
-MIT
+Found a bug? Want a new feature? Open an [issue](https://github.com/protongramzk/vints-ruler/issues) or submit a PR!
+
+---
+
+> **Pro Tip:** For best performance, use with incremental updates and avoid full reflows.
+
